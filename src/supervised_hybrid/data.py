@@ -10,6 +10,7 @@ from constants import INPUT_SAMPLE_RATE, TARGET_SAMPLE_RATE
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
+import soundfile as sf  # (or move this to the top of the file)
 
 class SegmentationDataset(Dataset):
     """Base class for FixedSegmentationDataset and RandomSegmentationDataset"""
@@ -531,11 +532,14 @@ class FixedSegmentationDatasetNoTarget(Dataset):
                 2: ending frame of the segment (output space)
         """
 
-        waveform, _ = torchaudio.backend.sox_io_backend.load(
+        data, _ = sf.read(
             self.path_to_wav,
-            frame_offset=self.starts[index],
-            num_frames=self.ends[index] - self.starts[index],
+            start=int(self.starts[index]),
+            frames=int(self.ends[index] - self.starts[index]),
+            dtype="float32",
+            always_2d=True,
         )
+        waveform = torch.from_numpy(data.T.copy())  # (channels, frames), like torchaudio
 
         start = self._inframes_to_outframes(self.starts[index] + 1e-6)
         end = self._inframes_to_outframes(self.ends[index] + 1e-6)

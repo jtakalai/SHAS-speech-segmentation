@@ -46,7 +46,7 @@ def trim(sgm: Segment, threshold: float) -> Segment:
         Segment: new reduced segment
     """
     included_indices = np.where(sgm.probs >= threshold)[0]
-    
+
     # return empty segment
     if not len(included_indices):
         return Segment(sgm.start, sgm.start, np.empty([0]))
@@ -182,7 +182,7 @@ def segment(args):
         else torch.device("cpu")
     )
 
-    checkpoint = torch.load(args.path_to_checkpoint, map_location=device)
+    checkpoint = torch.load(args.path_to_checkpoint, map_location=device, weights_only=False)
 
     # init wav2vec 2.0
     wav2vec_model = prepare_wav2vec(
