@@ -1,3 +1,4 @@
+from __future__ import annotations
 from typing import Tuple
 
 import numpy as np
@@ -13,7 +14,7 @@ def infer(
     main_device,
 ) -> Tuple[np.array, np.array]:
     """Does inference with the Segmentation Frame Classifier for a single wav file
-    
+
     Args:
         wav2vec_model: an instance of a wav2vec 2.0 model
         sfc_model: an instance of a segmentation frame classifier
@@ -89,7 +90,7 @@ def eval(dataloader_generator, wav2vec_model, sfc_model, main_device) -> dict[st
         wav2vec_model: an instance of a wav2vec 2.0 model
         sfc_model: an instance of a segmentation frame classifier
         main_device: the main torch.device
-        
+
     Returns:
         dict[str, float]: the f1 scores for this language pair
     """
@@ -101,7 +102,7 @@ def eval(dataloader_generator, wav2vec_model, sfc_model, main_device) -> dict[st
 
         inference_times = dataloader_generator.dataset.inference_times
         probs, targets = None, None
-        
+
         # multiple inferences on different fixed-length segmentations
         for iteration in range(inference_times):
 

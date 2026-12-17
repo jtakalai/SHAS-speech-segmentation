@@ -1,3 +1,4 @@
+from __future__ import annotations
 import argparse
 import warnings
 from datetime import datetime

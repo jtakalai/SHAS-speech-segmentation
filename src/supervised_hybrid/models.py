@@ -1,6 +1,6 @@
+from __future__ import annotations
 import torch
 from transformers import Wav2Vec2Model
-
 
 class SegmentationFrameClassifer(torch.nn.Module):
     def __init__(
@@ -23,7 +23,7 @@ class SegmentationFrameClassifer(torch.nn.Module):
                 ),
                 num_layers=n_transformer_layers,
             )
-            
+
         self.dropout = torch.nn.Dropout(p=init_dropout)
         self.layer_norm = torch.nn.LayerNorm(d_model)
 
@@ -34,7 +34,7 @@ class SegmentationFrameClassifer(torch.nn.Module):
     ) -> torch.FloatTensor:
 
         attention_mask = ~attention_mask.bool()
-        
+
         x = self.dropout(x)
 
         if hasattr(self, "transformer"):
@@ -78,7 +78,7 @@ def prepare_wav2vec(
     # also remove final layer norm since it corresponds to the 24th-layer
     # the input of the classifier will be normalized again
     wav2vec_model.encoder.layer_norm = torch.nn.Identity()
-    
+
     wav2vec_model.eval()
 
     return wav2vec_model
